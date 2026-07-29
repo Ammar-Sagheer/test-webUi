@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-primary: #15803D;
+  --color-secondary: #22C55E;
+  --color-accent: #0369A1;
+  --color-background: #F0FDF4;
+  --color-foreground: #14532D;
+  --color-muted: #E8F0F1;
+  --color-border: #BBF7D0;
+  --color-destructive: #DC2626;
+  --color-ring: #15803D;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  color: #1F2937;
+  background-color: #FFFFFF;
+  line-height: 1.6;
+}
+
+.font-rubik {
+  font-family: 'Rubik', sans-serif;
+}
+
+.font-nunito {
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 200ms ease;
+}
+
+/* Custom z-index */
+.z-100 {
+  z-index: 100;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #1F2937;
+    color: #F3F4F6;
+  }
+
+  .bg-white {
+    @apply bg-gray-800;
+  }
+
+  .text-gray-900 {
+    @apply text-gray-100;
+  }
+
+  .text-gray-600 {
+    @apply text-gray-400;
+  }
+
+  .text-gray-500 {
+    @apply text-gray-500;
+  }
+
+  .border-gray-200 {
+    @apply border-gray-700;
+  }
+
+  .shadow-md {
+    @apply shadow-lg;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
